@@ -1,0 +1,25 @@
+<div class="modal fade" id="modalCreate" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form action="{{ route('master_identifikasi_kebutuhan.store') }}" method="POST" class="modal-content">
+      @csrf
+      <div class="modal-header">
+        <h5 class="modal-title">Tambah Kebutuhan</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="createPenjelasan" class="form-label">Penjelasan</label>
+          <textarea name="penjelasan" id="createPenjelasan" class="form-control" rows="4" required>{{ old('penjelasan') }}</textarea>
+        </div>
+        {{-- Jika perlu hidden marker untuk validasi balik --}}
+        <input type="hidden" name="form_type" value="create">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+        <button type="submit" class="btn btn-primary">
+          Simpan
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
